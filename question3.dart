@@ -19,27 +19,39 @@ class BankAccount {
   //    - deposit(double amount): Add money to account
   // TODO: Implement the deposit method
   void deposit(double amount) {
-    // TODO: Add the amount to balance
+    if (amount > 0) {
+      balance += amount;
+    } else {
+      print("Deposit amount must be positive.");
+    }
   }
   
   //    - withdraw(double amount): Remove money from account (check for sufficient funds)
   // TODO: Implement the withdraw method
   void withdraw(double amount) {
     // TODO: Check for sufficient funds and subtract amount
-    // TODO: Print error message if insufficient funds
+    if (amount > balance){
+      print("Insufficient funds.");
+    } else if (amount > 0) {
+      balance -= amount;
+    } else {
+      print("Withdrawal amount must be positive.");
+    }
+
   }
   
   //    - getBalance(): Return current balance
   // TODO: Implement the getBalance method
   double getBalance() {
     // TODO: Return the current balance
-    return 0.0; // TODO: Replace with actual balance
+    return balance; // TODO: Replace with actual balance
   }
   
   //    - displayAccountInfo(): Show account details
   // TODO: Implement the displayAccountInfo method
   void displayAccountInfo() {
     // TODO: Display account information
+    print(" Account Number: $accountNumber, Holder: $accountHolder, Type: $accountType, Balance: $balance");
   }
 }
 
